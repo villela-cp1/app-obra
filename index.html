@@ -1,16 +1,27 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gestão de Obra CP1</title>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Obra CP1">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0B6B5D">
-<style>body{margin:0;background:#0B6B5D;color:#fff;font:16px -apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh}</style>
-</head><body><div>Abrindo…</div>
+<style>
+body{margin:0;background:#0B6B5D;color:#fff;font:16px -apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
+.w{max-width:340px;padding:24px}img{width:120px;height:120px;border-radius:26px;margin-bottom:18px}
+a.b{display:block;background:#fff;color:#0B6B5D;font-weight:700;text-decoration:none;border-radius:14px;padding:14px;margin:18px 0}
+p{margin:8px 0;line-height:1.4;opacity:.92}small{opacity:.75}
+</style></head><body><div class="w" id="w"><div>Abrindo…</div></div>
 <script>
 var APP='https://script.google.com/macros/s/AKfycbx3Kh7H7K9ICcP1p5_L163pHLee-QBQyGo2piohdqW6ClTNeStOHUaUsgYjyKTeYajfTw/exec';
 var q=new URLSearchParams(location.search),u=q.get('u'),k=q.get('k'),p=[];
 if(u)p.push('u='+encodeURIComponent(u));if(k)p.push('k='+encodeURIComponent(k));
-location.replace(APP+(p.length?'?'+p.join('&'):''));
+var dest=APP+(p.length?'?'+p.join('&'):'');
+if(navigator.standalone===true){location.replace(dest);}
+else{document.getElementById('w').innerHTML='<img src="apple-touch-icon.png" alt="CP1"><b>Gestão de Obra CP1</b>'+
+'<a class="b" href="'+dest+'">Abrir o app agora</a>'+
+'<p>Para criar o ícone: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b> <u>nesta página</u>.</p>'+
+'<small>Depois, é só tocar no ícone.</small>';}
 </script></body></html>
